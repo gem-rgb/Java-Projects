@@ -1,0 +1,8 @@
+{
+  "database": "accelerator_db",
+  "table": "users",
+  "columns": ["jina", "simu", "arafa"],
+  "labels": { "jina": "Name", "simu": "Phone", "arafa": "Email" },
+  "storage": "browser localStorage (demo replacement for SQLite)",
+  "seedRecords": []
+}

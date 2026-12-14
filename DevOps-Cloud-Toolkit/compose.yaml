@@ -1,0 +1,15 @@
+services:
+  cloud-dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      COST_PROVIDER: "${COST_PROVIDER:-mock}"
+      COST_REPORT_FILE: "${COST_REPORT_FILE:-}"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishyir technologiya — Student Registry</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🇷🇼</span>
+      <div>
+        <h1>Abarimo ba Kinyarwanda</h1>
+        <p class="brand-sub">Student registry — offline demo</p>
+      </div>
+    </div>
+    <span class="db-pill">rwandan_class.students</span>
+  </header>
+
+  <main class="layout">
+    <section class="card welcome-card">
+      <h2>Murakaza neza</h2>
+      <p>This demo mirrors the Android SQLite app: register students, browse records, and delete by phone number. Records persist in your browser's local storage — the demo stand-in for the on-device database.</p>
+      <div class="welcome-actions">
+        <button id="btn-proceed" class="btn btn-primary">Emeza ko ugenda ### (Proceed)</button>
+        <button id="btn-seed" class="btn btn-ghost">Load sample records</button>
+      </div>
+    </section>
+
+    <section id="registry" class="registry hidden">
+      <div class="card">
+        <h2>Ongeraho umunyeshuri (Register a student)</h2>
+        <form id="reg-form" novalidate>
+          <label>Amazina ya reflet (Name — jina)
+            <input id="f-name" type="text" autocomplete="off" />
+            <span class="field-error" id="err-name"></span>
+          </label>
+          <label>Imeri (Email — arafa)
+            <input id="f-email" type="email" autocomplete="off" />
+            <span class="field-error" id="err-email"></span>
+          </label>
+          <label>Telefone (Phone — simu, min. 10 digits)
+            <input id="f-phone" type="tel" autocomplete="off" />
+            <span class="field-error" id="err-phone"></span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Bika (Save)</button>
+            <button type="button" id="btn-delete-phone" class="btn btn-danger">Siba:no (Delete by phone)</button>
+            <button type="button" id="btn-clear" class="btn btn-ghost">Siba ibisomwa</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="records-head">
+          <h2>Abarimo abonetse (Current records) <span class="record-count" id="record-count"></span></h2>
+          <input id="search" type="search" placeholder="Shakisha izina, telefoni, cyangwa imeri" aria-label="Search records" />
+        </div>
+        <div id="records-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title"></h3>
+      <p id="modal-message"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

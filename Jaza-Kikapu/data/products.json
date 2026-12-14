@@ -1,0 +1,12 @@
+{
+  "products": [
+    { "id": "p1", "name": "Kikapu Cotton T-Shirt", "category": "Apparel", "priceKes": 1200, "partner": "Kikapu Apparel", "description": "Soft cotton tee with the Kikapu logo.", "bestValue": false, "stock": 25 },
+    { "id": "p2", "name": "Kikapu Cap", "category": "Apparel", "priceKes": 800, "partner": "Kikapu Apparel", "description": "Everyday cap in brand colors.", "bestValue": false, "stock": 40 },
+    { "id": "p3", "name": "Handmade Kikapu Basket", "category": "Home", "priceKes": 2500, "partner": "Maasai Weavers", "description": "Woven basket, fair-trade made.", "bestValue": true, "stock": 12 },
+    { "id": "p4", "name": "Kikapu Water Bottle", "category": "Accessories", "priceKes": 1500, "partner": "GreenGear", "description": "Reusable 750ml bottle.", "bestValue": false, "stock": 30 },
+    { "id": "p5", "name": "Coffee Mug — Kikapu", "category": "Home", "priceKes": 950, "partner": "Rift Valley Ceramics", "description": "Hand-glazed ceramic mug.", "bestValue": true, "stock": 18 },
+    { "id": "p6", "name": "Kikapu Tote Bag", "category": "Apparel", "priceKes": 1100, "partner": "Kikapu Apparel", "description": "Sturdy canvas tote for market days.", "bestValue": false, "stock": 22 },
+    { "id": "p7", "name": "Beaded Kikapu Necklace", "category": "Accessories", "priceKes": 700, "partner": "Maasai Weavers", "description": "Colorful beaded necklace.", "bestValue": false, "stock": 35 },
+    { "id": "p8", "name": "Notebook & Pen Set", "category": "Stationery", "priceKes": 650, "partner": "Rift Valley Ceramics", "description": "A5 notebook with matching pen.", "bestValue": true, "stock": 50 }
+  ]
+}

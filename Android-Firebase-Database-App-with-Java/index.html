@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Directory — Web Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">U</div>
+      <div>
+        <h1>User Directory</h1>
+        <small>Firebase Realtime Database demo &middot; localStorage backend</small>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search name, email, phone..." style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.5rem .75rem;border-radius:10px;font:inherit;min-width:220px;">
+      <button id="addUserBtn" class="primary">Add User</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-banner">
+      Demo prototype: the "realtime" sync is simulated — data is stored in this
+      browser's localStorage and updates live across open tabs. No Firebase backend is used.
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <section class="card" style="padding:1rem 1.25rem;">
+      <div class="table-wrap">
+        <table class="list-view show" id="usersTable" style="width:100%;display:table;">
+          <thead>
+            <tr><th>User</th><th>Email</th><th>Phone</th><th>Added</th><th></th></tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>No users found.</div>
+    </section>
+  </main>
+
+  <!-- Add / Edit modal -->
+  <div class="modal-backdrop" id="userModal">
+    <div class="modal">
+      <h2 id="modalTitle">Add User</h2>
+      <div class="field"><label for="fName">Name</label><input id="fName" maxlength="80" required></div>
+      <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" maxlength="120" required></div>
+      <div class="field"><label for="fPhone">Phone</label><input id="fPhone" maxlength="30" required></div>
+      <div class="modal-actions">
+        <button id="modalCancel">Cancel</button>
+        <button id="modalSave" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

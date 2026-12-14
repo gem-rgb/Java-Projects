@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Tracker — Automated Location Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◉</span>
+      <div>
+        <h1>Live Tracker</h1>
+        <p class="brand-sub">Automated location tracking demo</p>
+      </div>
+    </div>
+    <div class="status-pill" id="mode-pill">SIMULATED</div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel" aria-label="Stylized location map">
+      <svg id="map" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylized demo map">
+        <rect width="800" height="500" fill="#0e1a26" />
+        <g id="map-grid"></g>
+        <path id="river" d="" fill="none" stroke="#1e4d6b" stroke-width="14" stroke-linecap="round" opacity="0.9" />
+        <g id="landmarks"></g>
+        <polyline id="trail" fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.55" />
+        <g id="marker">
+          <circle cx="0" cy="0" r="22" fill="#5eead4" opacity="0.18" />
+          <circle cx="0" cy="0" r="9" fill="#5eead4" stroke="#06231c" stroke-width="2" />
+        </g>
+      </svg>
+      <div class="map-hint">Demo map — coordinates are simulated, not real GPS tiles.</div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="card">
+        <h2>Position</h2>
+        <dl class="stats">
+          <div><dt>Latitude</dt><dd id="stat-lat">—</dd></div>
+          <div><dt>Longitude</dt><dd id="stat-lng">—</dd></div>
+          <div><dt>Accuracy</dt><dd id="stat-accuracy">—</dd></div>
+          <div><dt>Fix age</dt><dd id="stat-age">—</dd></div>
+          <div><dt>Speed</dt><dd id="stat-speed">—</dd></div>
+          <div><dt>Updates</dt><dd id="stat-count">0</dd></div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Controls</h2>
+        <div class="btn-row">
+          <button id="btn-pause" class="btn btn-primary">Pause tracking</button>
+          <button id="btn-follow" class="btn">Follow: on</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-real" class="btn btn-ghost">Use my real location</button>
+        </div>
+        <p class="note" id="location-note">Tracking is simulated by default — a random walk around Kigali, Rwanda. Real location requires browser permission.</p>
+      </section>
+
+      <section class="card">
+        <h2>Nearby landmarks</h2>
+        <ul id="landmark-list" class="landmark-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

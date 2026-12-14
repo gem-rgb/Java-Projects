@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accelerator Gallery — Web Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>Accelerator Gallery</h1>
+        <small>Firebase Storage demo &middot; localStorage backend</small>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="uploadBtn" class="primary">Simulate Upload</button>
+      <button id="viewToggle">List View</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-banner">
+      Demo prototype: uploads are simulated and stored in this browser's localStorage.
+      No real Firebase Storage or network backend is used.
+    </div>
+
+    <section class="card upload-panel" id="uploadPanel" hidden>
+      <div class="row">
+        <input type="text" id="fileName" placeholder="File name, e.g. photo.jpg" maxlength="80">
+        <select id="fileKind">
+          <option value="photo">Photo</option>
+          <option value="video">Video</option>
+          <option value="document">Document</option>
+        </select>
+      </div>
+      <div class="row">
+        <input type="file" id="fileInput" aria-label="Choose a file (name only is used)">
+      </div>
+      <div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-label" id="progressLabel">Ready</div>
+      </div>
+      <div class="row">
+        <button id="startUpload" class="primary">Start Upload</button>
+        <button id="cancelUpload">Cancel</button>
+      </div>
+    </section>
+
+    <div class="grid" id="galleryGrid"></div>
+    <table class="list-view" id="galleryList">
+      <thead>
+        <tr><th>Name</th><th>Kind</th><th>Author</th><th>Size</th><th>Uploaded</th><th></th></tr>
+      </thead>
+      <tbody id="galleryListBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" hidden>No uploads yet. Simulate an upload to get started.</div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

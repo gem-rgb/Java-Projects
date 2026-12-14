@@ -1,0 +1,8 @@
+[
+  { "id": "img-001", "title": "Kigali skyline at dusk", "description": "Downtown Kigali viewed from the mountain road.", "author": "demo.user", "sizeKb": 2450, "createdAt": "2024-06-02T18:20:00Z", "seed": 14, "downloads": 38 },
+  { "id": "img-002", "title": "Coffee harvest, Western Province", "description": "Workers sorting cherries on a smallholder farm.", "author": "demo.user", "sizeKb": 1870, "createdAt": "2024-06-05T09:45:00Z", "seed": 33, "downloads": 21 },
+  { "id": "img-003", "title": "Tech meetup poster", "description": "Poster artwork for the monthly developer meetup.", "author": "demo.user", "sizeKb": 640, "createdAt": "2024-06-08T13:10:00Z", "seed": 52, "downloads": 12 },
+  { "id": "img-004", "title": "Bicycle courier route map", "description": "Annotated map of delivery zones across the city.", "author": "demo.user", "sizeKb": 1120, "createdAt": "2024-06-11T15:30:00Z", "seed": 71, "downloads": 9 },
+  { "id": "img-005", "title": "Festival crowd, night shot", "description": "Long-exposure crowd shot from the main stage.", "author": "demo.user", "sizeKb": 3980, "createdAt": "2024-06-14T21:05:00Z", "seed": 90, "downloads": 44 },
+  { "id": "img-006", "title": "Classroom whiteboard sketch", "description": "System design sketch from a study group session.", "author": "demo.user", "sizeKb": 520, "createdAt": "2024-06-17T10:40:00Z", "seed": 6, "downloads": 17 }
+]

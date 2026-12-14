@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecyclerView Demo — Card Adapter</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">▦</span>
+      <div>
+        <h1>People Directory</h1>
+        <p class="brand-sub">RecyclerView-style card adapter in the browser</p>
+      </div>
+    </div>
+    <div class="stats-mini">
+      <span id="stat-items">0 cards</span>
+      <span id="stat-held">0 holders</span>
+      <span id="stat-bound">0 binds</span>
+    </div>
+  </header>
+
+  <section class="intro card">
+    <p>This demo mirrors the Android <code>RecyclerView</code> + <code>CardView</code> app: a <code>RecyclerAdapter</code> creates <code>ViewHolder</code>s once, then <code>onBindViewHolder</code> reuses them for every card. Cards support <strong>verify</strong> and <strong>delete</strong> actions; verified/deleted state persists in <code>localStorage</code>.</p>
+  </section>
+
+  <main class="layout">
+    <div class="toolbar card">
+      <input id="search" type="search" placeholder="Search by name or phone" aria-label="Search people" />
+      <div class="toolbar-right">
+        <label class="toggle"><input type="checkbox" id="show-deleted" /> Show deleted</label>
+        <button id="btn-reset" class="btn btn-ghost">Reset demo</button>
+      </div>
+    </div>
+
+    <div id="card-list" class="card-list" aria-live="polite"></div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

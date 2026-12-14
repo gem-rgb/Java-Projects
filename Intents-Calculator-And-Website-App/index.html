@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intents Lab — Web Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Intents Lab</h1>
+    <p class="subtitle">Calculators, automata, clock, simulated intents &amp; in-app browser · web prototype of the Android utility suite</p>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="calc">Calculator</button>
+  <button class="tab" data-tab="matrix">Matrix</button>
+  <button class="tab" data-tab="sets">Sets</button>
+  <button class="tab" data-tab="dfa">DFA simulator</button>
+  <button class="tab" data-tab="clock">Clock</button>
+  <button class="tab" data-tab="intents">Intents</button>
+  <button class="tab" data-tab="browser">Browser</button>
+</nav>
+
+<main>
+  <!-- CALCULATOR -->
+  <section id="tab-calc" class="panel active">
+    <div class="grid two-col">
+      <div class="card">
+        <div class="mode-row">
+          <button class="btn small secondary mode active" data-mode="basic">Basic</button>
+          <button class="btn small secondary mode" data-mode="scientific">Scientific</button>
+          <span class="spacer"></span>
+          <label class="check"><input type="checkbox" id="degToggle" checked> Degrees</label>
+        </div>
+        <div id="basicCalc">
+          <div class="calc-display" id="basicDisplay">0</div>
+          <div class="keypad">
+            <button data-b="7">7</button><button data-b="8">8</button><button data-b="9">9</button>
+            <button data-b="/" class="op">÷</button>
+            <button data-b="4">4</button><button data-b="5">5</button><button data-b="6">6</button>
+            <button data-b="*" class="op">×</button>
+            <button data-b="1">1</button><button data-b="2">2</button><button data-b="3">3</button>
+            <button data-b="-" class="op">−</button>
+            <button data-b="0">0</button><button data-b=".">.</button><button data-b="%" class="op">%</button>
+            <button data-b="+" class="op">+</button>
+            <button data-b="C" class="op wide2">C</button>
+            <button data-b="=" class="eq wide2">=</button>
+          </div>
+        </div>
+        <div id="sciCalc" class="hidden">
+          <div class="calc-display expr" id="sciDisplay">0</div>
+          <div class="calc-display result" id="sciResult"></div>
+          <div class="keypad sci">
+            <button data-s="sin(">sin</button><button data-s="cos(">cos</button><button data-s="tan(">tan</button><button data-s="^">^</button>
+            <button data-s="asin(">sin⁻¹</button><button data-s="acos(">cos⁻¹</button><button data-s="atan(">tan⁻¹</button><button data-s="!">x!</button>
+            <button data-s="ln(">ln</button><button data-s="log(">log</button><button data-s="sqrt(">√</button><button data-s="abs(">abs</button>
+            <button data-s="exp(">exp</button><button data-s="pi">π</button><button data-s="e">e</button><button data-s="(">(</button>
+            <button data-s=")">)</button><button data-s="+">+</button><button data-s="-">−</button><button data-s="*">×</button>
+            <button data-s="/">÷</button><button data-s="%">%</button><button data-s="7">7</button><button data-s="8">8</button>
+            <button data-s="9">9</button><button data-s="4">4</button><button data-s="5">5</button>
+            <button data-s="6">6</button><button data-s="1">1</button><button data-s="2">2</button>
+            <button data-s="3">3</button><button data-s="0">0</button><button data-s=".">.</button>
+            <button data-s="back" class="op">⌫</button><button data-s="clear" class="op">C</button>
+            <button data-s="=" class="eq wide4">=</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>History</h2>
+        <p class="muted">Latest 8 expressions — tap to reload into Scientific mode.</p>
+        <div id="historyList" class="history"></div>
+        <div class="row"><button class="btn ghost small" id="clearHistory">Clear history</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIX -->
+  <section id="tab-matrix" class="panel">
+    <div class="card">
+      <h2>Matrix calculator</h2>
+      <p class="muted">Rows separated by <code>;</code>, entries by <code>,</code> — e.g. <code>1,2;3,4</code>. Max 8×8. Ported from MatrixCalculator.java.</p>
+      <div class="grid form-grid">
+        <label>Matrix A <textarea id="mA" rows="3" placeholder="1,2;3,4"></textarea></label>
+        <label>Matrix B <textarea id="mB" rows="3" placeholder="5,6;7,8"></textarea></label>
+        <label>b (for Ax=b) <textarea id="mBvec" rows="2" placeholder="9;10"></textarea></label>
+      </div>
+      <div class="row" id="matrixOps"></div>
+      <div id="matrixError" class="error"></div>
+      <pre id="matrixResult" class="result-pre"></pre>
+    </div>
+  </section>
+
+  <!-- SETS -->
+  <section id="tab-sets" class="panel">
+    <div class="card">
+      <h2>Set calculator</h2>
+      <p class="muted">Comma-separated elements, optionally wrapped in braces — e.g. <code>{a,b,c}</code>. Ported from SetCalculator.java.</p>
+      <div class="grid form-grid">
+        <label>Set A <input type="text" id="setA" value="{a,b,c}"></label>
+        <label>Set B <input type="text" id="setB" value="{b,c,d}"></label>
+      </div>
+      <div class="row" id="setOps"></div>
+      <div id="setError" class="error"></div>
+      <pre id="setResult" class="result-pre"></pre>
+    </div>
+  </section>
+
+  <!-- DFA -->
+  <section id="tab-dfa" class="panel">
+    <div class="card">
+      <h2>DFA simulator</h2>
+      <p class="muted">Deterministic finite automaton. Transitions: <code>state,symbol-&gt;nextState</code> separated by <code>;</code>. Ported from AutomataSimulator.java.</p>
+      <div class="grid form-grid">
+        <label>States <input type="text" id="dStates" value="q0,q1,q2"></label>
+        <label>Alphabet <input type="text" id="dAlpha" value="0,1"></label>
+        <label>Start state <input type="text" id="dStart" value="q0"></label>
+        <label>Accepting states <input type="text" id="dAccept" value="q2"></label>
+        <label class="wide">Transitions <input type="text" id="dTrans" value="q0,0->q0;q0,1->q1;q1,0->q2;q1,1->q0;q2,0->q2;q2,1->q2"></label>
+        <label>Input string <input type="text" id="dInput" value="101"></label>
+      </div>
+      <div class="row"><button class="btn" id="dRun">Simulate</button></div>
+      <div id="dError" class="error"></div>
+      <pre id="dResult" class="result-pre"></pre>
+    </div>
+  </section>
+
+  <!-- CLOCK -->
+  <section id="tab-clock" class="panel">
+    <div class="card clock-card">
+      <div id="clockTime" class="clock-time">--:--:--</div>
+      <div id="clockDate" class="muted"></div>
+      <div class="row" style="justify-content:center">
+        <label class="check"><input type="checkbox" id="h12" checked> 12-hour format</label>
+        <label class="check"><input type="checkbox" id="showTz" checked> Show time zone</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTENTS -->
+  <section id="tab-intents" class="panel">
+    <div class="card">
+      <h2>Simulated system intents</h2>
+      <p class="muted">The Android app fired implicit intents (dialer, SMS, email, share). In the browser prototype we show what each intent would do instead of actually invoking it.</p>
+      <div class="grid form-grid">
+        <label>Phone number <input type="text" id="iPhone" value="+254714000000"></label>
+        <label>Email address <input type="text" id="iEmail" value="abc@gmail.com"></label>
+        <label>Message body <input type="text" id="iMsg" value="Hello Sir, this is ......."></label>
+        <label>Email subject <input type="text" id="iSubj" value="JOB APPLICATION"></label>
+        <label>Email body <input type="text" id="iEmailBody" value="Dear sir, this is with regards to your job posting..."></label>
+        <label>Share text <input type="text" id="iShare" value="Hey, download this app from www.king.com.....!"></label>
+      </div>
+      <div class="row">
+        <button class="btn" data-intent="dial">Dial</button>
+        <button class="btn" data-intent="call">Call</button>
+        <button class="btn" data-intent="sms">SMS</button>
+        <button class="btn" data-intent="email">Email</button>
+        <button class="btn" data-intent="share">Share</button>
+        <button class="btn" data-intent="camera">Camera</button>
+        <button class="btn" data-intent="stk">STK / USSD</button>
+      </div>
+      <div id="intentLog" class="chat"></div>
+    </div>
+  </section>
+
+  <!-- BROWSER -->
+  <section id="tab-browser" class="panel">
+    <div class="card">
+      <h2>In-app browser</h2>
+      <p class="muted">Simulates the WebView in WebsiteActivity. Only bundled demo pages are allowed (no external network).</p>
+      <div class="row" style="margin-top:0">
+        <input type="text" id="webUrl" placeholder="/demo/home or /demo/about" value="/demo/home">
+        <button class="btn" id="webGo">Open</button>
+        <button class="btn ghost" data-page="/demo/home">Home</button>
+        <button class="btn ghost" data-page="/demo/about">About</button>
+      </div>
+      <div id="webError" class="error"></div>
+    </div>
+    <iframe id="webFrame" class="web-frame" title="Demo browser"></iframe>
+  </section>
+</main>
+
+<div id="calcToast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ListView vs CustomAdapter — Side by Side</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">☰</span>
+      <div>
+        <h1>ListView Demonstrations</h1>
+        <p class="brand-sub">ArrayAdapter vs custom adapter with ViewHolder pattern</p>
+      </div>
+    </div>
+    <div class="stats-mini">
+      <span id="stat-items">0 items</span>
+      <span id="stat-views">0 views created</span>
+    </div>
+  </header>
+
+  <section class="intro card">
+    <p>The Android original shows a plain <code>ArrayAdapter</code> list next to a custom <code>BaseAdapter</code> using the <strong>ViewHolder pattern</strong>. This web demo renders the same 15 contacts both ways: a simple text list and a custom-styled list with recycled row views.</p>
+  </section>
+
+  <main class="layout">
+    <section class="panel card">
+      <div class="panel-head">
+        <h2>Simple list <span class="tag">ArrayAdapter</span></h2>
+        <p class="panel-sub">Plain text rows — one <code>toString()</code> per item, no custom layout.</p>
+      </div>
+      <ul id="simple-list" class="simple-list"></ul>
+    </section>
+
+    <section class="panel card">
+      <div class="panel-head">
+        <h2>Custom list <span class="tag accent">CustomAdapter + ViewHolder</span></h2>
+        <p class="panel-sub">Styled rows with avatar, name, phone, and badge. Rows are recycled like <code>convertView</code>.</p>
+      </div>
+      <ul id="custom-list" class="custom-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

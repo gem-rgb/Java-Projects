@@ -1,0 +1,7 @@
+[
+  { "id": "u-001", "name": "Aline Uwase", "email": "aline.uwase@example.rw", "phone": "+250 788 100 201", "time": "2024-04-02T09:15:00Z" },
+  { "id": "u-002", "name": "Jean-Paul Habimana", "email": "jp.habimana@example.rw", "phone": "+250 783 200 402", "time": "2024-04-03T11:40:00Z" },
+  { "id": "u-003", "name": "Grace Mukamana", "email": "grace.mukamana@example.rw", "phone": "+250 785 300 603", "time": "2024-04-05T14:22:00Z" },
+  { "id": "u-004", "name": "Eric Nshimiyimana", "email": "eric.n@example.rw", "phone": "+250 789 400 804", "time": "2024-04-08T10:05:00Z" },
+  { "id": "u-005", "name": "Divine Ingabire", "email": "divine.ingabire@example.rw", "phone": "+250 782 500 105", "time": "2024-04-10T16:30:00Z" }
+]

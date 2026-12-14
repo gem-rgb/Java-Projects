@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101923">
+    <title>CloudScope | DevOps Cloud Toolkit</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="CloudScope home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>Cloud<span class="brand-accent">Scope</span></span>
+        </a>
+        <span class="status"><span class="status-dot"></span> Cost monitor</span>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">DEVOPS CLOUD TOOLKIT</p>
+        <h1>Know where your<br><span>cloud spend goes.</span></h1>
+        <p class="hero-copy">A read-only view of this month's provider-reported usage charges, grouped by service.</p>
+      </section>
+
+      <section class="controls" aria-label="Report filters">
+        <label>
+          <span>Cloud provider</span>
+          <select id="provider">
+            <option value="mock">Demo data</option>
+            <option value="file">Local cost export</option>
+          </select>
+        </label>
+        <label>
+          <span>Billing month</span>
+          <input id="month" type="month">
+        </label>
+        <button id="refresh" type="button">Refresh report <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <p class="notice" id="notice" role="status" hidden></p>
+
+      <section class="summary-grid" aria-label="Cost summary">
+        <article class="summary-card total-card">
+          <span class="card-label">MONTH-TO-DATE COST</span>
+          <strong id="total" class="total-value">—</strong>
+          <span id="period-label" class="muted">Select a report to get started</span>
+        </article>
+        <article class="summary-card">
+          <span class="card-label">REPORT SOURCE</span>
+          <strong id="source" class="source-value">Waiting for report</strong>
+          <span class="muted">Read-only provider billing data</span>
+        </article>
+      </section>
+
+      <section class="services-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BREAKDOWN</p>
+            <h2>Spend by service</h2>
+          </div>
+          <span id="service-count" class="count-pill">0 services</span>
+        </div>
+        <div id="services" class="service-list" aria-live="polite">
+          <p class="empty-state">Loading your report…</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Provider billing data can be delayed. This dashboard is an estimate, not an accounting ledger.</p>
+        <p>CloudScope · Built for practical cloud operations</p>
+      </footer>
+    </main>
+  </body>
+</html>

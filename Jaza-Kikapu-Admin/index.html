@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaza Kikapu Admin — Web Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Jaza Kikapu Admin</h1>
+    <p class="subtitle">Product &amp; inventory management · web prototype of the Android/Firebase admin app</p>
+  </div>
+  <button id="resetBtn" class="btn ghost small">Reset demo data</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="products">Products</button>
+  <button class="tab" data-tab="add">Add product</button>
+  <button class="tab" data-tab="orders">Orders</button>
+</nav>
+
+<main>
+  <section id="tab-products" class="panel active">
+    <div class="card">
+      <h2>Catalog</h2>
+      <div class="row" style="margin-top:0">
+        <input type="search" id="pSearch" placeholder="Search name, partner, category...">
+        <select id="pCat"><option value="">All categories</option></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr>
+          <th>Photo</th><th>Name</th><th>Category</th><th>Partner</th>
+          <th>Price</th><th>Stock</th><th></th>
+        </tr></thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-add" class="panel">
+    <div class="card">
+      <h2 id="formTitle">Add product</h2>
+      <div class="grid form-grid">
+        <label>Name <input type="text" id="fName" maxlength="120"></label>
+        <label>Price (KES) <input type="number" id="fPrice" min="0" step="1"></label>
+        <label>Stock <input type="number" id="fStock" min="0" step="1"></label>
+        <label>Category
+          <select id="fCat">
+            <option>Apparel</option><option>Home</option>
+            <option>Accessories</option><option>Stationery</option><option>Other</option>
+          </select>
+        </label>
+        <label>Partner <input type="text" id="fPartner" maxlength="80"></label>
+        <label class="check"><input type="checkbox" id="fBest"> Best value</label>
+      </div>
+      <label style="margin-top:12px">Description <textarea id="fDesc" rows="2" maxlength="300"></textarea></label>
+      <label style="margin-top:12px">Inventory photo <input type="file" id="fPhoto" accept="image/*"></label>
+      <div id="photoPreview" class="photo-preview hidden"></div>
+      <div class="muted" style="font-size:.8rem;margin-top:6px">
+        Photo is stored as a small data URL in this browser — a stand-in for the Firebase Storage upload in the Android app.
+      </div>
+      <div id="formError" class="error"></div>
+      <div class="row">
+        <button class="btn" id="fSave">Save product</button>
+        <button class="btn ghost" id="fReset">Clear form</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-orders" class="panel">
+    <div class="card">
+      <h2>Orders &amp; items</h2>
+      <p class="muted">Seeded demo orders plus any orders created in the customer-facing Jaza Kikapu prototype on this browser.</p>
+      <div class="row" style="margin-top:0">
+        <input type="search" id="oSearch" placeholder="Search customer or item...">
+        <select id="oStatus"><option value="">All statuses</option></select>
+      </div>
+    </div>
+    <div id="orderList"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

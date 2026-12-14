@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="Learn something wonderful today. Explore courses, track your progress, and teach what you love with EduFlow." />
+    <title>EduFlow — Learn something wonderful</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="discover" aria-label="EduFlow home">
+          <span class="brand-mark">e</span><span>edu<span class="brand-light">flow</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="discover"><span class="nav-icon">⌕</span>Discover</button>
+          <button class="nav-item" data-page="learning"><span class="nav-icon">▤</span>My learning<span class="nav-count" id="learning-count">0</span></button>
+          <button class="nav-item" data-page="quizzes"><span class="nav-icon">◷</span>Quizzes</button>
+          <button class="nav-item" data-page="assignments"><span class="nav-icon">▧</span>Assignments</button>
+          <button class="nav-item" data-page="certificates"><span class="nav-icon">♧</span>Certificates</button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="workspace-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Your workspace">
+          <button class="nav-item" data-page="instructor"><span class="nav-icon">↗</span>Teach on EduFlow</button>
+          <button class="nav-item" data-page="admin"><span class="nav-icon">▦</span>Admin dashboard</button>
+          <button class="nav-item" data-page="messages"><span class="nav-icon">✉</span>Messages<span class="unread-dot"></span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-promo">
+          <div class="promo-spark">✦</div>
+          <div class="promo-title">A little learning goes a long way.</div>
+          <div class="promo-copy">Keep your streak alive. Your next big idea is one lesson away.</div>
+          <button class="promo-link" data-page="learning">Continue learning <span>→</span></button>
+          <div class="promo-orbit orbit-one"></div><div class="promo-orbit orbit-two"></div>
+        </div>
+        <button class="profile-button" id="profile-button">
+          <span class="avatar avatar-user">AM</span>
+          <span class="profile-copy"><strong>Alex Morgan</strong><small>Student account</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="current-page-label">Discover</strong></div>
+          <div class="topbar-actions">
+            <label class="search-wrap"><span>⌕</span><input id="global-search" type="search" placeholder="Search anything..." autocomplete="off" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button notification-button" id="notifications-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+            <span class="topbar-divider"></span>
+            <label class="role-switcher"><span>Viewing as</span><select id="role-select" aria-label="Select role"><option value="student">Student</option><option value="instructor">Instructor</option><option value="admin">Admin</option></select></label>
+            <span class="avatar avatar-user top-avatar">AM</span>
+          </div>
+        </header>
+
+        <div class="page-content" id="page-content" aria-live="polite"></div>
+        <footer class="footer"><span>© 2025 EduFlow</span><span>Made for curious minds <span class="footer-heart">♥</span></span><a href="#" data-page="messages">Help & support</a></footer>
+      </main>
+      <div id="modal-root"></div>
+      <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

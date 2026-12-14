@@ -1,0 +1,8 @@
+{
+  "orders": [
+    { "id": "ord001", "customer": "Wanjiku M.", "phone": "+254712345678", "status": "Pending", "placedAt": "2025-01-10T09:24:00", "items": [ { "name": "Kikapu Cotton T-Shirt", "qty": 2, "priceKes": 1200 }, { "name": "Kikapu Cap", "qty": 1, "priceKes": 800 } ], "totalKes": 3200, "payment": "M-PESA (simulated)" },
+    { "id": "ord002", "customer": "Otieno D.", "phone": "+254798765432", "status": "Pending", "placedAt": "2025-01-11T14:02:00", "items": [ { "name": "Handmade Kikapu Basket", "qty": 1, "priceKes": 2500 } ], "totalKes": 2500, "payment": "Cash on pickup" },
+    { "id": "ord003", "customer": "Achieng L.", "phone": "+254733344455", "status": "Shipped", "placedAt": "2025-01-08T11:15:00", "items": [ { "name": "Coffee Mug — Kikapu", "qty": 3, "priceKes": 950 }, { "name": "Notebook & Pen Set", "qty": 2, "priceKes": 650 } ], "totalKes": 4150, "payment": "Card (simulated)" },
+    { "id": "ord004", "customer": "Kamau R.", "phone": "+254755566677", "status": "Delivered", "placedAt": "2025-01-05T16:40:00", "items": [ { "name": "Kikapu Water Bottle", "qty": 1, "priceKes": 1500 } ], "totalKes": 1500, "payment": "M-PESA (simulated)" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "currency": "USD",
+  "source": "Example local billing export",
+  "services": [
+    { "name": "Compute", "amount": 84.20 },
+    { "name": "Object storage", "amount": 18.40 },
+    { "name": "Networking", "amount": 11.75 }
+  ]
+}

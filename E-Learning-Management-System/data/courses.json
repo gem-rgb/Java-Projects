@@ -1,0 +1,283 @@
+[
+  {
+    "id": "c01",
+    "slug": "learn-sphere-foundations",
+    "title": "LearnSphere Foundations: Teaching with Structure",
+    "category": "Web Development",
+    "categoryId": "cat-web",
+    "instructor": "Amara Diallo",
+    "instructorRole": "Curriculum Designer",
+    "instructorId": "u2",
+    "rating": 4.8,
+    "reviews": 342,
+    "students": 5100,
+    "price": 0,
+    "currency": "USD",
+    "level": "beginner",
+    "language": "English",
+    "status": "approved",
+    "featured": true,
+    "duration": "6h 20m",
+    "lessons": 18,
+    "accent": "lilac",
+    "icon": "LS",
+    "description": "A guided tour of how LearnSphere organizes courses, sections, and lessons — the same model mirrored by this prototype's data files.",
+    "sections": [
+      { "title": "Welcome & course map", "lessons": [
+        { "title": "How this course is organized", "type": "video", "durationMinutes": 12, "preview": true },
+        { "title": "Reading the demo catalog", "type": "text", "durationMinutes": 8, "preview": true }
+      ]},
+      { "title": "Core concepts", "lessons": [
+        { "title": "Categories, courses, and sections", "type": "video", "durationMinutes": 24, "preview": false },
+        { "title": "Enrollments and progress", "type": "video", "durationMinutes": 19, "preview": false },
+        { "title": "Schema walkthrough", "type": "pdf", "durationMinutes": 15, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c02",
+    "slug": "javascript-from-zero-to-pro",
+    "title": "JavaScript from Zero to Pro",
+    "category": "Web Development",
+    "categoryId": "cat-web",
+    "instructor": "Ravi Menon",
+    "instructorRole": "Staff Engineer",
+    "instructorId": "u3",
+    "rating": 4.9,
+    "reviews": 1284,
+    "students": 18400,
+    "price": 79.99,
+    "currency": "USD",
+    "level": "beginner",
+    "language": "English",
+    "status": "approved",
+    "featured": true,
+    "duration": "24h 10m",
+    "lessons": 58,
+    "accent": "sunset",
+    "icon": "JS",
+    "description": "Get fluent in modern JavaScript — variables, functions, async patterns, and DOM work — and ship real web applications.",
+    "sections": [
+      { "title": "Language fundamentals", "lessons": [
+        { "title": "Variables, types, and operators", "type": "video", "durationMinutes": 18, "preview": true },
+        { "title": "Functions and scope", "type": "video", "durationMinutes": 22, "preview": false },
+        { "title": "Arrays, objects, and destructuring", "type": "video", "durationMinutes": 26, "preview": false }
+      ]},
+      { "title": "Async JavaScript", "lessons": [
+        { "title": "Callbacks to promises", "type": "video", "durationMinutes": 20, "preview": false },
+        { "title": "async/await in practice", "type": "video", "durationMinutes": 24, "preview": false },
+        { "title": "Fetching data from APIs", "type": "link", "durationMinutes": 15, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c03",
+    "slug": "sql-and-database-design",
+    "title": "SQL & Database Design for Beginners",
+    "category": "Data & AI",
+    "categoryId": "cat-data",
+    "instructor": "Priya Nair",
+    "instructorRole": "Data Engineer",
+    "instructorId": "u4",
+    "rating": 4.7,
+    "reviews": 486,
+    "students": 6200,
+    "price": 49.99,
+    "currency": "USD",
+    "level": "beginner",
+    "language": "English",
+    "status": "approved",
+    "featured": false,
+    "duration": "14h 05m",
+    "lessons": 34,
+    "accent": "blue",
+    "icon": "SQL",
+    "description": "Model data, write confident queries, and understand how relational databases like the one behind LearnSphere actually work.",
+    "sections": [
+      { "title": "Relational thinking", "lessons": [
+        { "title": "Tables, rows, and keys", "type": "video", "durationMinutes": 16, "preview": true },
+        { "title": "Normalization in plain language", "type": "text", "durationMinutes": 12, "preview": false }
+      ]},
+      { "title": "Querying with SQL", "lessons": [
+        { "title": "SELECT, WHERE, and JOIN", "type": "video", "durationMinutes": 28, "preview": false },
+        { "title": "Aggregates and GROUP BY", "type": "video", "durationMinutes": 22, "preview": false },
+        { "title": "Indexes and query plans", "type": "pdf", "durationMinutes": 18, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c04",
+    "slug": "ui-design-fundamentals",
+    "title": "UI Design Fundamentals: Layout & Typography",
+    "category": "Design",
+    "categoryId": "cat-design",
+    "instructor": "Sofia Marchetti",
+    "instructorRole": "Product Designer",
+    "instructorId": "u5",
+    "rating": 4.9,
+    "reviews": 731,
+    "students": 9800,
+    "price": 64.99,
+    "currency": "USD",
+    "level": "all-levels",
+    "language": "English",
+    "status": "approved",
+    "featured": true,
+    "duration": "11h 48m",
+    "lessons": 29,
+    "accent": "rose",
+    "icon": "UI",
+    "description": "Build interfaces that feel calm and clear using spacing, type scale, and a small set of repeatable layout patterns.",
+    "sections": [
+      { "title": "Design principles", "lessons": [
+        { "title": "Visual hierarchy", "type": "video", "durationMinutes": 14, "preview": true },
+        { "title": "Spacing systems", "type": "video", "durationMinutes": 17, "preview": false }
+      ]},
+      { "title": "Typography", "lessons": [
+        { "title": "Choosing typefaces", "type": "video", "durationMinutes": 19, "preview": false },
+        { "title": "Type scale exercises", "type": "link", "durationMinutes": 12, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c05",
+    "slug": "python-for-data-analysis",
+    "title": "Python for Data Analysis",
+    "category": "Data & AI",
+    "categoryId": "cat-data",
+    "instructor": "Daniel Okafor",
+    "instructorRole": "Data Scientist",
+    "instructorId": "u6",
+    "rating": 4.8,
+    "reviews": 915,
+    "students": 13700,
+    "price": 89.99,
+    "currency": "USD",
+    "level": "intermediate",
+    "language": "English",
+    "status": "approved",
+    "featured": false,
+    "duration": "20h 18m",
+    "lessons": 46,
+    "accent": "mint",
+    "icon": "Py",
+    "description": "Clean, visualize, and narrate real datasets with pandas and matplotlib — then turn analysis into decisions.",
+    "sections": [
+      { "title": "Python refresher", "lessons": [
+        { "title": "Lists, dicts, and comprehensions", "type": "video", "durationMinutes": 21, "preview": true },
+        { "title": "Reading CSV files", "type": "video", "durationMinutes": 15, "preview": false }
+      ]},
+      { "title": "Analysis with pandas", "lessons": [
+        { "title": "DataFrames and filtering", "type": "video", "durationMinutes": 27, "preview": false },
+        { "title": "Cleaning messy data", "type": "video", "durationMinutes": 23, "preview": false },
+        { "title": "Groupby and aggregates", "type": "video", "durationMinutes": 19, "preview": false }
+      ]},
+      { "title": "Visual storytelling", "lessons": [
+        { "title": "Charts that communicate", "type": "video", "durationMinutes": 25, "preview": false },
+        { "title": "Final project brief", "type": "pdf", "durationMinutes": 10, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c06",
+    "slug": "spanish-conversation-basics",
+    "title": "Spanish Conversation Basics",
+    "category": "Languages",
+    "categoryId": "cat-lang",
+    "instructor": "Lucía Fernández",
+    "instructorRole": "Language Coach",
+    "instructorId": "u7",
+    "rating": 4.6,
+    "reviews": 388,
+    "students": 5400,
+    "price": 39.99,
+    "currency": "USD",
+    "level": "beginner",
+    "language": "English",
+    "status": "approved",
+    "featured": false,
+    "duration": "9h 12m",
+    "lessons": 24,
+    "accent": "yellow",
+    "icon": "ES",
+    "description": "Hold your first real conversations in Spanish with high-frequency phrases, listening drills, and speaking practice.",
+    "sections": [
+      { "title": "First conversations", "lessons": [
+        { "title": "Greetings and introductions", "type": "video", "durationMinutes": 13, "preview": true },
+        { "title": "Ordering food and drink", "type": "video", "durationMinutes": 16, "preview": false }
+      ]},
+      { "title": "Everyday situations", "lessons": [
+        { "title": "Asking for directions", "type": "video", "durationMinutes": 18, "preview": false },
+        { "title": "Talking about your day", "type": "link", "durationMinutes": 14, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c07",
+    "slug": "photography-light-and-composition",
+    "title": "Photography: Light & Composition",
+    "category": "Creative Skills",
+    "categoryId": "cat-creative",
+    "instructor": "Jonas Weber",
+    "instructorRole": "Photographer",
+    "instructorId": "u8",
+    "rating": 4.7,
+    "reviews": 264,
+    "students": 3100,
+    "price": 54.99,
+    "currency": "USD",
+    "level": "all-levels",
+    "language": "English",
+    "status": "approved",
+    "featured": false,
+    "duration": "8h 40m",
+    "lessons": 22,
+    "accent": "blue",
+    "icon": "◉",
+    "description": "Read natural light and compose stronger photographs using simple rules you can apply on any camera or phone.",
+    "sections": [
+      { "title": "Seeing light", "lessons": [
+        { "title": "Direction, quality, and color", "type": "video", "durationMinutes": 17, "preview": true },
+        { "title": "Golden hour field notes", "type": "text", "durationMinutes": 9, "preview": false }
+      ]},
+      { "title": "Composing frames", "lessons": [
+        { "title": "Rule of thirds and leading lines", "type": "video", "durationMinutes": 20, "preview": false },
+        { "title": "Critique: student galleries", "type": "video", "durationMinutes": 24, "preview": false }
+      ]}
+    ]
+  },
+  {
+    "id": "c08",
+    "slug": "startup-finance-for-founders",
+    "title": "Startup Finance for First-Time Founders",
+    "category": "Business",
+    "categoryId": "cat-business",
+    "instructor": "Mei Lin Zhao",
+    "instructorRole": "Fractional CFO",
+    "instructorId": "u9",
+    "rating": 4.5,
+    "reviews": 152,
+    "students": 1900,
+    "price": 99.99,
+    "currency": "USD",
+    "level": "intermediate",
+    "language": "English",
+    "status": "pending",
+    "featured": false,
+    "duration": "7h 30m",
+    "lessons": 19,
+    "accent": "mint",
+    "icon": "¥",
+    "description": "Runway, burn rate, pricing, and the three financial statements every founder should understand before raising.",
+    "sections": [
+      { "title": "Financial basics", "lessons": [
+        { "title": "Revenue vs. profit", "type": "video", "durationMinutes": 15, "preview": true },
+        { "title": "Reading a P&L", "type": "pdf", "durationMinutes": 18, "preview": false }
+      ]},
+      { "title": "Planning & raising", "lessons": [
+        { "title": "Runway and burn rate", "type": "video", "durationMinutes": 21, "preview": false },
+        { "title": "Pricing your product", "type": "video", "durationMinutes": 17, "preview": false }
+      ]}
+    ]
+  }
+]

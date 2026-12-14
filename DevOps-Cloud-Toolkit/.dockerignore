@@ -1,0 +1,14 @@
+node_modules
+.git
+.env
+.env.*
+coverage
+*.tar.gz
+k8s
+test
+scripts
+README.md
+compose.yaml
+Dockerfile
+.dockerignore
+.github

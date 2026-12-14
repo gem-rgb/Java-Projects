@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Registry — Web Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">G</div>
+      <div>
+        <h1>Guest Registry</h1>
+        <small>Event check-in demo &middot; localStorage backend</small>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search name, email, event..." style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.5rem .75rem;border-radius:10px;font:inherit;min-width:220px;">
+      <button id="addGuestBtn" class="primary">Register Guest</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-banner">
+      Demo prototype: registrations and check-ins are stored in this browser's
+      localStorage. Firebase Storage/Database are not used at runtime — guest
+      photos are placeholder initials avatars.
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <section class="card" style="padding:1rem 1.25rem;">
+      <div class="table-wrap">
+        <table class="list-view show" id="guestsTable" style="width:100%;display:table;">
+          <thead>
+            <tr><th>Guest</th><th>Contact</th><th>Event</th><th>Registered</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="guestsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>No guests registered yet.</div>
+    </section>
+  </main>
+
+  <!-- Register / Edit modal -->
+  <div class="modal-backdrop" id="guestModal">
+    <div class="modal">
+      <h2 id="guestModalTitle">Register Guest</h2>
+      <div class="row">
+        <div class="avatar-lg" id="guestAvatar">?</div>
+        <div style="flex:1;">
+          <div class="field"><label for="gName">Full name</label><input id="gName" maxlength="80" required></div>
+        </div>
+      </div>
+      <div class="field"><label for="gEmail">Email</label><input id="gEmail" type="email" maxlength="120" required></div>
+      <div class="field"><label for="gPhone">Phone</label><input id="gPhone" maxlength="30" required></div>
+      <div class="field"><label for="gEvent">Event</label>
+        <select id="gEvent">
+          <option>Tech Meetup — June</option>
+          <option>Charity Gala</option>
+          <option>Product Launch</option>
+          <option>Community Workshop</option>
+        </select></div>
+      <div class="modal-actions">
+        <button id="guestModalCancel">Cancel</button>
+        <button id="guestModalSave" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

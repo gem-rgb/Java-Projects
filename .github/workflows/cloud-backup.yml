@@ -1,0 +1,79 @@
+name: Scheduled Cloud Backup
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Cloud storage destination
+        required: true
+        type: choice
+        options:
+          - aws
+          - gcp
+
+permissions:
+  contents: read
+
+jobs:
+  backup-to-aws:
+    if: ${{ (github.event_name == 'schedule' && vars.AWS_BACKUP_ROLE_ARN != '') || (github.event_name == 'workflow_dispatch' && inputs.provider == 'aws') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Obtain short-lived AWS credentials through OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_BACKUP_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Create and upload backup
+        working-directory: DevOps-Cloud-Toolkit
+        env:
+          BACKUP_PROVIDER: aws
+          BACKUP_SOURCE_DIR: ${{ github.workspace }}
+          BACKUP_PREFIX: ${{ vars.BACKUP_PREFIX || 'daily' }}
+          AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+          AWS_S3_BUCKET: ${{ vars.AWS_BACKUP_BUCKET }}
+        run: java --add-modules jdk.httpserver src/main/java/CloudBackup.java
+
+  backup-to-gcp:
+    if: ${{ (github.event_name == 'schedule' && vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.GCP_BACKUP_SERVICE_ACCOUNT != '') || (github.event_name == 'workflow_dispatch' && inputs.provider == 'gcp') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Obtain short-lived Google Cloud credentials through OIDC
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_BACKUP_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - name: Install Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+      - name: Create and upload backup
+        working-directory: DevOps-Cloud-Toolkit
+        env:
+          BACKUP_PROVIDER: gcp
+          BACKUP_SOURCE_DIR: ${{ github.workspace }}
+          BACKUP_PREFIX: ${{ vars.BACKUP_PREFIX || 'daily' }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCS_BUCKET: ${{ vars.GCP_BACKUP_BUCKET }}
+        run: java --add-modules jdk.httpserver src/main/java/CloudBackup.java

@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">My Automated Location</string>
+    <string name="action_settings">Settings</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="hello_first_fragment">Hello first fragment</string>
+    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+
+    <string name="btn_text">GO TO MAPS</string>
+    <string name="title_activity_maps">Map</string>
+    <string name="live_location_title">Live location</string>
+    <string name="location_status_waiting">Waiting for a location fix…</string>
+    <string name="location_status_permission">Location access is needed to show your position.</string>
+    <string name="location_status_permission_denied">Location access was denied. The map is still available.</string>
+    <string name="location_status_services_off">Location services are turned off.</string>
+    <string name="location_status_map_unavailable">The map could not be initialized.</string>
+    <string name="location_status_following">Following your location.</string>
+    <string name="location_status_available">Updated %1$d seconds ago · %2$s</string>
+    <string name="location_status_stale">Last fix %1$d minutes ago · %2$s. Waiting for a fresh fix.</string>
+    <string name="location_status_error">Could not update your location.</string>
+    <string name="location_status_error_detail">Could not update your location: %1$s</string>
+    <string name="location_accuracy">Accuracy ±%1$d m</string>
+    <string name="location_accuracy_unknown">Accuracy unavailable</string>
+    <string name="my_location_marker">My location</string>
+    <string name="follow_location_on">Following: on</string>
+    <string name="follow_location_off">Following: off</string>
+    <string name="follow_location_on_accessibility">Turn off automatic camera following</string>
+    <string name="follow_location_off_accessibility">Follow my live location</string>
+    <string name="center_location">Center on me</string>
+    <string name="center_location_accessibility">Center the map on my current location</string>
+    <string name="location_permission_title">Location access</string>
+    <string name="location_permission_message">Allow location access to show your position and keep it updated while this map is open. Location is not collected in the background.</string>
+    <string name="location_permission_settings_message">Location permission is disabled for this app. You can enable it in app settings.</string>
+    <string name="location_permission_denied">Location permission was not granted.</string>
+    <string name="continue_label">Continue</string>
+    <string name="open_app_settings">App settings</string>
+    <string name="location_services_title">Location services are off</string>
+    <string name="location_services_message">Turn on device location services to get a current position.</string>
+    <string name="open_location_settings">Location settings</string>
+</resources>

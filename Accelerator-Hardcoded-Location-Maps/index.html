@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>East Africa Place Guide</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🧭</span>
+      <div>
+        <h1>East Africa Guide</h1>
+        <p class="brand-sub">Find a place to feel at home</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-my-location" class="btn btn-ghost">◎ My location</button>
+      <span id="loc-status" class="loc-status">Location off</span>
+    </div>
+  </header>
+
+  <section class="welcome">
+    <p class="eyebrow">YOUR EAST AFRICA GUIDE</p>
+    <h2>Explore the cities, culture, and local favorites that make this region unforgettable.</h2>
+    <p class="welcome-sub">14 curated places across Dodoma, Nairobi, Kigali, Kampala, and Dar es Salaam. Favorites and recents are saved in your browser.</p>
+  </section>
+
+  <main class="layout">
+    <section class="map-panel" aria-label="Stylized East Africa map">
+      <svg id="map" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Stylized map of East Africa destinations">
+        <rect width="800" height="520" fill="#0d1b2a" />
+        <g id="map-grid"></g>
+        <path id="lake" d="M560,60 C640,60 700,110 700,170 C700,240 640,300 570,300 C520,300 500,260 510,210 C520,150 520,90 560,60 Z" fill="#123a52" opacity="0.9" />
+        <text x="620" y="180" fill="#7fb8d9" font-size="13" text-anchor="middle" font-family="Segoe UI, sans-serif">Lake Victoria</text>
+        <g id="markers"></g>
+        <g id="user-marker" style="display:none">
+          <circle r="14" fill="#5eead4" opacity="0.2" />
+          <circle r="6" fill="#5eead4" stroke="#06231c" stroke-width="2" />
+        </g>
+      </svg>
+      <div class="map-hint">Stylized demo map — tap a pin to explore a place. Place data is bundled offline.</div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="controls card">
+        <input id="search" type="search" placeholder="Search cities, places, or regions" aria-label="Search destinations" />
+        <div id="filters" class="chips" role="group" aria-label="Filter places"></div>
+      </div>
+
+      <div id="detail" class="card detail-card">
+        <p class="detail-empty">Select a place on the map or from the list to see details.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Places <span id="place-count" class="muted"></span></h3>
+        <ul id="place-list" class="place-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

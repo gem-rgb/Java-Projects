@@ -1,0 +1,9 @@
+[
+  { "id": "g-001", "name": "Aline Uwase", "email": "aline.uwase@example.rw", "phone": "+250 788 110 101", "event": "Tech Meetup — June", "checkedIn": true, "registeredAt": "2024-06-01T09:00:00Z" },
+  { "id": "g-002", "name": "Jean-Paul Habimana", "email": "jp.habimana@example.rw", "phone": "+250 783 220 202", "event": "Tech Meetup — June", "checkedIn": true, "registeredAt": "2024-06-01T10:15:00Z" },
+  { "id": "g-003", "name": "Grace Mukamana", "email": "grace.mukamana@example.rw", "phone": "+250 785 330 303", "event": "Charity Gala", "checkedIn": false, "registeredAt": "2024-06-03T14:30:00Z" },
+  { "id": "g-004", "name": "Eric Nshimiyimana", "email": "eric.n@example.rw", "phone": "+250 789 440 404", "event": "Charity Gala", "checkedIn": true, "registeredAt": "2024-06-04T11:00:00Z" },
+  { "id": "g-005", "name": "Divine Ingabire", "email": "divine.ingabire@example.rw", "phone": "+250 782 550 505", "event": "Product Launch", "checkedIn": false, "registeredAt": "2024-06-06T16:45:00Z" },
+  { "id": "g-006", "name": "Kevin Mugisha", "email": "kevin.mugisha@example.rw", "phone": "+250 784 660 606", "event": "Product Launch", "checkedIn": true, "registeredAt": "2024-06-07T08:20:00Z" },
+  { "id": "g-007", "name": "Sandrine Umutoni", "email": "sandrine.u@example.rw", "phone": "+250 787 770 707", "event": "Tech Meetup — June", "checkedIn": false, "registeredAt": "2024-06-08T13:10:00Z" }
+]

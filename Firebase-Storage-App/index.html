@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage Gallery — Web Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>Storage Gallery</h1>
+        <small>Firebase Storage demo &middot; localStorage backend</small>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search images..." style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.5rem .75rem;border-radius:10px;font:inherit;min-width:200px;">
+      <button id="uploadBtn" class="primary">Simulate Upload</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-banner">
+      Demo prototype: uploads are simulated and stored in this browser's localStorage.
+      No real Firebase Storage or network backend is used. Right-click or use the
+      card menu for details and delete actions.
+    </div>
+
+    <section class="card upload-panel" id="uploadPanel" hidden>
+      <div class="row">
+        <input type="text" id="upTitle" placeholder="Image title" maxlength="80">
+        <input type="text" id="upDesc" placeholder="Description (optional)" maxlength="160">
+      </div>
+      <div class="row">
+        <input type="file" id="fileInput" accept="image/*" aria-label="Choose an image (simulated)">
+      </div>
+      <div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-label" id="progressLabel">Ready</div>
+      </div>
+      <div class="row">
+        <button id="startUpload" class="primary">Start Upload</button>
+        <button id="cancelUpload">Cancel</button>
+      </div>
+    </section>
+
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="galleryGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>No images yet. Simulate an upload to get started.</div>
+  </main>
+
+  <!-- Context menu -->
+  <div class="context-menu" id="contextMenu">
+    <button data-act="details">View details</button>
+    <button data-act="download">Mark as downloaded</button>
+    <button data-act="delete" class="danger">Delete</button>
+  </div>
+
+  <!-- Details modal -->
+  <div class="modal-backdrop" id="detailsModal">
+    <div class="modal">
+      <div class="details-hero" id="detailsHero">&#9638;</div>
+      <h2 id="detailsTitle"></h2>
+      <p id="detailsDesc" style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;"></p>
+      <dl class="details-grid">
+        <dt>Author</dt><dd id="dAuthor"></dd>
+        <dt>Size</dt><dd id="dSize"></dd>
+        <dt>Uploaded</dt><dd id="dDate"></dd>
+        <dt>Downloads</dt><dd id="dDownloads"></dd>
+        <dt>ID</dt><dd id="dId"></dd>
+      </dl>
+      <div class="modal-actions">
+        <button id="detailsDelete" class="danger">Delete</button>
+        <button id="detailsClose" class="primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

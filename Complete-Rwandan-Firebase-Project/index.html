@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rwanda Student Portal — Web Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ AUTH VIEW ============ -->
+  <main id="authView">
+    <div class="demo-banner" style="max-width:420px;margin:1.5rem auto 0;">
+      Demo prototype: sign-in is simulated against localStorage accounts. No Firebase Auth is used.
+      Demo account: <strong>demo@school.rw</strong> / <strong>demo1234</strong>
+    </div>
+    <div class="auth-wrap">
+      <div class="card">
+        <div class="brand" style="margin-bottom:1.25rem;">
+          <div class="logo">RW</div>
+          <div>
+            <h1 style="font-size:1.2rem;">Student Portal</h1>
+            <small>Complete Rwandan Firebase Project &middot; web demo</small>
+          </div>
+        </div>
+        <div class="tabs">
+          <button id="tabLogin" class="active">Sign In</button>
+          <button id="tabRegister">Register</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="field"><label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required maxlength="120" placeholder="you@school.rw"></div>
+          <div class="field"><label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" required maxlength="80"></div>
+          <button type="submit" class="primary" style="width:100%;">Sign In</button>
+          <div class="notice" id="loginNotice"></div>
+          <div style="text-align:center;margin-top:.5rem;">
+            <button type="button" id="showReset" style="border:none;background:none;color:var(--accent);font-size:.82rem;">Forgot password?</button>
+          </div>
+        </form>
+
+        <form id="registerForm" hidden>
+          <div class="field"><label for="regName">Full name</label>
+            <input id="regName" required maxlength="80"></div>
+          <div class="field"><label for="regEmail">Email</label>
+            <input id="regEmail" type="email" required maxlength="120"></div>
+          <div class="field"><label for="regPhone">Phone</label>
+            <input id="regPhone" required maxlength="30"></div>
+          <div class="field"><label for="regPassword">Password</label>
+            <input id="regPassword" type="password" required minlength="6" maxlength="80"></div>
+          <button type="submit" class="primary" style="width:100%;">Create Account</button>
+          <div class="notice" id="registerNotice"></div>
+        </form>
+
+        <form id="resetForm" hidden>
+          <div class="field"><label for="resetEmail">Account email</label>
+            <input id="resetEmail" type="email" required maxlength="120"></div>
+          <div class="field"><label for="resetPassword">New password</label>
+            <input id="resetPassword" type="password" required minlength="6" maxlength="80"></div>
+          <button type="submit" class="primary" style="width:100%;">Reset Password (demo)</button>
+          <div class="notice" id="resetNotice"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ PORTAL VIEW ============ -->
+  <div id="portalView" hidden>
+    <header>
+      <div class="brand">
+        <div class="logo">RW</div>
+        <div>
+          <h1>Student Portal</h1>
+          <small id="userBadge">Signed in</small>
+        </div>
+      </div>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search students..." style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.5rem .75rem;border-radius:10px;font:inherit;min-width:200px;">
+        <button id="addStudentBtn" class="primary">Add Student</button>
+        <button id="profileBtn">Profile</button>
+        <button id="logoutBtn" class="danger">Sign Out</button>
+      </div>
+    </header>
+    <main>
+      <div class="demo-banner">
+        Demo prototype: accounts and student records are stored in this browser's
+        localStorage. Firebase Authentication and Realtime Database are not used at runtime.
+      </div>
+      <div class="stats" id="stats"></div>
+
+      <section class="card" style="padding:1rem 1.25rem;">
+        <div class="table-wrap">
+          <table class="list-view show" id="studentsTable" style="width:100%;display:table;">
+            <thead>
+              <tr><th>Name</th><th>Admission No.</th><th>Class</th><th>Phone</th><th></th></tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>No student records found.</div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Student modal -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal">
+      <h2 id="studentModalTitle">Add Student</h2>
+      <div class="field"><label for="sName">Full name</label><input id="sName" maxlength="80" required></div>
+      <div class="field"><label for="sAdm">Admission number</label><input id="sAdm" maxlength="30" required></div>
+      <div class="field"><label for="sClass">Class</label>
+        <select id="sClass">
+          <option>S1 A</option><option>S1 B</option><option>S2 A</option><option>S2 B</option>
+          <option>S3 A</option><option>S3 B</option><option>S4 A</option><option>S4 B</option>
+          <option>S5 A</option><option>S5 B</option><option>S6 A</option><option>S6 B</option>
+        </select></div>
+      <div class="field"><label for="sPhone">Phone</label><input id="sPhone" maxlength="30" required></div>
+      <div class="modal-actions">
+        <button id="studentModalCancel">Cancel</button>
+        <button id="studentModalSave" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <h2>My Profile</h2>
+      <div class="field"><label for="pName">Full name</label><input id="pName" maxlength="80" required></div>
+      <div class="field"><label for="pEmail">Email</label><input id="pEmail" type="email" maxlength="120" required></div>
+      <div class="field"><label for="pPhone">Phone</label><input id="pPhone" maxlength="30" required></div>
+      <div class="modal-actions">
+        <button id="profileModalCancel">Cancel</button>
+        <button id="profileModalSave" class="primary">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

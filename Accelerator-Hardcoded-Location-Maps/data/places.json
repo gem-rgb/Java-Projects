@@ -1,0 +1,16 @@
+[
+  { "id": "dodoma", "name": "Dodoma", "city": "Dodoma, Tanzania", "category": "city", "lat": -6.172943, "lng": 35.7031096, "description": "Explore Tanzania’s capital, known for its central location and broad, welcoming streets." },
+  { "id": "nairobi", "name": "Nairobi", "city": "Nairobi, Kenya", "category": "city", "lat": -1.3032051, "lng": 36.707308, "description": "A lively capital where urban culture meets wildlife, parks, and a thriving creative scene." },
+  { "id": "kigali", "name": "Kigali", "city": "Kigali, Rwanda", "category": "city", "lat": -1.9297648, "lng": 29.9871556, "description": "Discover Rwanda’s green, hilly capital and its warm café and arts culture." },
+  { "id": "kampala", "name": "Kampala", "city": "Kampala, Uganda", "category": "city", "lat": 0.3130291, "lng": 32.5290843, "description": "Explore Uganda’s energetic capital, set among seven hills near Lake Victoria." },
+  { "id": "dar-es-salaam", "name": "Dar es Salaam", "city": "Dar es Salaam, Tanzania", "category": "city", "lat": -6.769511, "lng": 38.9740948, "description": "A coastal city with Swahili culture, waterfront life, and gateways to the Indian Ocean." },
+  { "id": "kigali-memorial", "name": "Kigali Genocide Memorial", "city": "Kigali, Rwanda", "category": "culture", "lat": -1.9307, "lng": 30.0606, "description": "A memorial and place of remembrance dedicated to the victims of the 1994 Genocide against the Tutsi." },
+  { "id": "kimironko-market", "name": "Kimironko Market", "city": "Kigali, Rwanda", "category": "food", "lat": -1.9446, "lng": 30.1278, "description": "A busy local market known for fresh produce, fabrics, and everyday Kigali life." },
+  { "id": "uhuru-park", "name": "Uhuru Park", "city": "Nairobi, Kenya", "category": "nature", "lat": -1.2921, "lng": 36.8219, "description": "A central green space for a relaxed walk and a break from the city." },
+  { "id": "nairobi-museum", "name": "Nairobi National Museum", "city": "Nairobi, Kenya", "category": "culture", "lat": -1.2743, "lng": 36.8144, "description": "Explore Kenyan history, culture, and natural heritage in this national museum." },
+  { "id": "kasubi-tombs", "name": "Kasubi Tombs", "city": "Kampala, Uganda", "category": "culture", "lat": 0.3351, "lng": 32.5533, "description": "A UNESCO World Heritage Site and royal burial ground of the Buganda kings." },
+  { "id": "craft-village", "name": "Kampala Craft Village", "city": "Kampala, Uganda", "category": "food", "lat": 0.3158, "lng": 32.5814, "description": "Browse locally made crafts, art, and souvenirs in central Kampala." },
+  { "id": "tanzania-museum", "name": "National Museum of Tanzania", "city": "Dar es Salaam, Tanzania", "category": "culture", "lat": -6.7991, "lng": 39.2705, "description": "Discover exhibits on Tanzania’s history, culture, and natural heritage." },
+  { "id": "kariakoo-market", "name": "Kariakoo Market", "city": "Dar es Salaam, Tanzania", "category": "food", "lat": -6.8146, "lng": 39.2762, "description": "Explore one of Dar es Salaam’s best-known shopping and market districts." },
+  { "id": "nyerere-square", "name": "Nyerere Square", "city": "Dodoma, Tanzania", "category": "nature", "lat": -6.1628, "lng": 35.7515, "description": "A public garden and monument celebrating Tanzania’s first president." }
+]

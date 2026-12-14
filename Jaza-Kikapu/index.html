@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaza Kikapu — Web Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Jaza Kikapu</h1>
+    <p class="subtitle">Shop &amp; community donations · web prototype of the Android/Firebase app</p>
+  </div>
+  <button id="resetBtn" class="btn ghost small">Reset demo data</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="shop">Shop</button>
+  <button class="tab" data-tab="cart">Basket <span id="cartCount" class="badge">0</span></button>
+  <button class="tab" data-tab="orders">My orders</button>
+  <button class="tab" data-tab="donate">Donate</button>
+  <button class="tab" data-tab="partners">Partners</button>
+</nav>
+
+<main>
+  <section id="tab-shop" class="panel active">
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <input type="search" id="shopSearch" placeholder="Search products...">
+        <select id="shopCat"><option value="">All categories</option></select>
+        <label class="check"><input type="checkbox" id="shopBest"> Best value only</label>
+      </div>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <section id="tab-cart" class="panel">
+    <div class="card">
+      <h2>Basket</h2>
+      <div id="cartItems"></div>
+      <div id="cartTotals" class="totals"></div>
+    </div>
+    <div class="card" id="checkoutCard">
+      <h2>Checkout</h2>
+      <p class="muted">Demo checkout — no real payment is processed.</p>
+      <div class="grid form-grid">
+        <label>Name <input type="text" id="coName" placeholder="Your name"></label>
+        <label>Phone <input type="text" id="coPhone" placeholder="+2547..."></label>
+        <label>Delivery <select id="coDelivery"><option>Pickup</option><option>Delivery</option></select></label>
+        <label>Payment <select id="coPay"><option>M-PESA (simulated)</option><option>Card (simulated)</option><option>Cash on pickup</option></select></label>
+      </div>
+      <div id="coError" class="error"></div>
+      <div class="row"><button id="coBtn" class="btn">Place order</button></div>
+    </div>
+  </section>
+
+  <section id="tab-orders" class="panel">
+    <div class="card"><h2>My orders</h2><p class="muted">Orders placed in this browser session/demo.</p></div>
+    <div id="orderList"></div>
+  </section>
+
+  <section id="tab-donate" class="panel">
+    <div class="card">
+      <h2>Community donations</h2>
+      <p class="muted">Support a cause. Donations are recorded locally as a demo — no money moves.</p>
+      <div id="causeList" class="product-grid"></div>
+    </div>
+    <div id="donationHistory"></div>
+  </section>
+
+  <section id="tab-partners" class="panel">
+    <div class="card"><h2>Our partners</h2><p class="muted">Local makers and community groups behind the products.</p></div>
+    <div id="partnerList" class="product-grid"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "rooms": [
+    { "id": 1, "roomNumber": "101", "name": "Garden Standard", "category": "Standard", "capacity": 2, "nightlyRateKes": 8500, "amenities": "Queen bed, Wi-Fi, garden view", "condition": "Ready" },
+    { "id": 2, "roomNumber": "102", "name": "Garden Standard", "category": "Standard", "capacity": 2, "nightlyRateKes": 8500, "amenities": "Queen bed, Wi-Fi, garden view", "condition": "Ready" },
+    { "id": 3, "roomNumber": "103", "name": "Garden Standard", "category": "Standard", "capacity": 2, "nightlyRateKes": 8500, "amenities": "Queen bed, Wi-Fi, garden view", "condition": "Ready" },
+    { "id": 4, "roomNumber": "203", "name": "City Deluxe", "category": "Deluxe", "capacity": 3, "nightlyRateKes": 14500, "amenities": "King bed, breakfast, city view", "condition": "Ready" },
+    { "id": 5, "roomNumber": "204", "name": "City Deluxe", "category": "Deluxe", "capacity": 3, "nightlyRateKes": 14500, "amenities": "King bed, breakfast, city view", "condition": "Ready" },
+    { "id": 6, "roomNumber": "301", "name": "Family Suite", "category": "Suite", "capacity": 5, "nightlyRateKes": 24500, "amenities": "Two bedrooms, kitchenette, breakfast", "condition": "Ready" },
+    { "id": 7, "roomNumber": "302", "name": "Family Suite", "category": "Suite", "capacity": 5, "nightlyRateKes": 24500, "amenities": "Two bedrooms, kitchenette, breakfast", "condition": "Ready" },
+    { "id": 8, "roomNumber": "401", "name": "Executive Loft", "category": "Executive", "capacity": 2, "nightlyRateKes": 32000, "amenities": "Lounge, balcony, airport transfer", "condition": "Ready" },
+    { "id": 9, "roomNumber": "402", "name": "Executive Loft", "category": "Executive", "capacity": 2, "nightlyRateKes": 32000, "amenities": "Lounge, balcony, airport transfer", "condition": "Ready" }
+  ]
+}

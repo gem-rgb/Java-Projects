@@ -1,0 +1,13 @@
+{
+  "partners": [
+    { "id": "pa1", "name": "Kikapu Apparel", "cause": "Community clothing", "description": "Local tailors producing Kikapu-branded apparel." },
+    { "id": "pa2", "name": "Maasai Weavers", "cause": "Artisan crafts", "description": "Fair-trade woven goods and beadwork." },
+    { "id": "pa3", "name": "GreenGear", "cause": "Reusable goods", "description": "Eco-friendly bottles and bags." },
+    { "id": "pa4", "name": "Rift Valley Ceramics", "cause": "Local pottery", "description": "Handmade ceramics from the Rift Valley." }
+  ],
+  "causes": [
+    { "id": "c1", "name": "School fees fund", "description": "Help a Kikapu child stay in school.", "suggestedKes": 5000 },
+    { "id": "c2", "name": "Clean water project", "description": "Fund a borehole maintenance visit.", "suggestedKes": 10000 },
+    { "id": "c3", "name": "Community kitchen", "description": "Support the shared kitchen program.", "suggestedKes": 7500 }
+  ]
+}

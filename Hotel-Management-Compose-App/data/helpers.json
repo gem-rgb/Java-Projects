@@ -1,0 +1,14 @@
+{
+  "helpers": [
+    { "keywords": ["room", "available", "recommend", "free", "vacant"], "answer": "Open the Room search tab, choose your dates and guest count, then compare ready rooms. The recommendation highlights the best fit within capacity and lowest estimated rate." },
+    { "keywords": ["check in", "check-in", "arrival", "checkin"], "answer": "Find the reservation in the Bookings tab and choose Check in when the guest arrives. The check-in timestamp is saved in this browser." },
+    { "keywords": ["check out", "checkout", "check-out", "departure"], "answer": "Choose Check out on an active stay in the Bookings tab. The room is then marked as needing housekeeping automatically." },
+    { "keywords": ["invoice", "payment", "mpesa", "m-pesa", "airtel", "bill"], "answer": "Invoices are available on each reservation in the Invoices tab. Payment methods include Manual/cash, Bank transfer, Safaricom M-PESA, and Airtel Money for staff-recorded entries. Live collection requires a secure merchant backend." },
+    { "keywords": ["clean", "housekeeping", "maintenance", "repair", "broken"], "answer": "Use the Operations tab to open housekeeping and maintenance tasks. Change a task to In progress or Done; the room readiness follows the open task." },
+    { "keywords": ["price", "pricing", "rate", "cost", "estimate", "revenue"], "answer": "Room estimates adjust the base rate using weekend dates, lead time, and current occupancy. Open the Pricing tab to estimate a stay; final prices are indicative, not a live revenue-management feed." },
+    { "keywords": ["review", "sentiment", "feedback", "rating", "guest opinion"], "answer": "Guest reviews are tagged with a lightweight local sentiment estimate. Open Insights to see positive, mixed, and needs-attention counts. No review text leaves this device." },
+    { "keywords": ["forecast", "outlook", "occupancy", "booking outlook", "demand"], "answer": "The Booking outlook tab shows a transparent 30-day occupancy estimate derived from your local bookings plus a baseline heuristic." },
+    { "keywords": ["cancel", "reservation"], "answer": "In the Bookings tab, confirmed reservations can be cancelled. Cancelled reservations release the room for those dates." },
+    { "keywords": ["wifi", "breakfast", "parking", "pool", "amenities"], "answer": "Each room card lists its amenities. Use the category and capacity filters in Room search to find rooms with the facilities you need." }
+  ]
+}

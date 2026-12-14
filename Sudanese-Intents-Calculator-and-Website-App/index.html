@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudanese Toolkit — Web Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Sudanese Toolkit</h1>
+    <p class="subtitle">Calculator, system-intent simulations &amp; in-app browser · web prototype of the Android utility app</p>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="calc">Calculator</button>
+  <button class="tab" data-tab="intents">Intents</button>
+  <button class="tab" data-tab="browser">Web view</button>
+</nav>
+
+<main>
+  <!-- CALCULATOR -->
+  <section id="tab-calc" class="panel active">
+    <div class="card calc-card">
+      <h2>Calculator</h2>
+      <p class="muted">Two-operand arithmetic, like CalculatorActivity in the Android app.</p>
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="grid form-grid" style="margin-top:14px">
+        <label>First number <input type="number" id="num1" step="any" placeholder="0"></label>
+        <label>Second number <input type="number" id="num2" step="any" placeholder="0"></label>
+      </div>
+      <div class="row">
+        <button class="btn" data-op="+">+ Add</button>
+        <button class="btn" data-op="-">− Subtract</button>
+        <button class="btn" data-op="*">× Multiply</button>
+        <button class="btn" data-op="/">÷ Divide</button>
+      </div>
+      <div id="calcError" class="error"></div>
+    </div>
+    <div class="card">
+      <h2>History</h2>
+      <div id="calcHistory" class="history"><p class="muted">No calculations yet.</p></div>
+      <div class="row"><button class="btn ghost small" id="clearHist">Clear history</button></div>
+    </div>
+  </section>
+
+  <!-- INTENTS -->
+  <section id="tab-intents" class="panel">
+    <div class="card">
+      <h2>System intents — simulated</h2>
+      <p class="muted">The Android app fired implicit intents for calling, SMS, email, sharing, camera, and the STK/USSD toolkit. Here we log what each intent would do — nothing is actually invoked.</p>
+      <div class="grid form-grid">
+        <label>Phone number <input type="text" id="iPhone" value="+249912345678"></label>
+        <label>Email address <input type="text" id="iEmail" value="user@example.com"></label>
+        <label>SMS body <input type="text" id="iSms" value="Hello Sir, this is ......."></label>
+        <label>Email subject <input type="text" id="iSubj" value="JOB APPLICATION"></label>
+        <label>Email body <input type="text" id="iEmailBody" value="Dear sir, this is with regards to your job posting..."></label>
+        <label>Share text <input type="text" id="iShare" value="Hey, download this app from www.king.com.....!"></label>
+      </div>
+      <div class="row">
+        <button class="btn" data-intent="sms">SMS</button>
+        <button class="btn" data-intent="email">Email</button>
+        <button class="btn" data-intent="share">Share</button>
+        <button class="btn" data-intent="dial">Dial</button>
+        <button class="btn" data-intent="call">Call</button>
+        <button class="btn" data-intent="camera">Camera</button>
+        <button class="btn" data-intent="stk">STK / USSD</button>
+      </div>
+      <div id="intentLog" class="chat"></div>
+    </div>
+  </section>
+
+  <!-- WEB VIEW -->
+  <section id="tab-browser" class="panel">
+    <div class="card">
+      <h2>In-app web view</h2>
+      <p class="muted">Simulates WebsiteActivity's WebView. Only bundled demo pages are allowed (no external network).</p>
+      <div class="row" style="margin-top:0">
+        <input type="text" id="webUrl" placeholder="/demo/home or /demo/sudan" value="/demo/home">
+        <button class="btn" id="webGo">Open</button>
+        <button class="btn ghost" data-page="/demo/home">Home</button>
+        <button class="btn ghost" data-page="/demo/sudan">Sudan page</button>
+      </div>
+      <div id="webError" class="error"></div>
+    </div>
+    <iframe id="webFrame" class="web-frame" title="Demo web view"></iframe>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

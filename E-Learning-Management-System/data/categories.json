@@ -1,0 +1,8 @@
+[
+  { "id": "cat-web", "name": "Web Development", "slug": "web-development" },
+  { "id": "cat-design", "name": "Design", "slug": "design" },
+  { "id": "cat-data", "name": "Data & AI", "slug": "data-ai" },
+  { "id": "cat-business", "name": "Business", "slug": "business" },
+  { "id": "cat-lang", "name": "Languages", "slug": "languages" },
+  { "id": "cat-creative", "name": "Creative Skills", "slug": "creative-skills" }
+]

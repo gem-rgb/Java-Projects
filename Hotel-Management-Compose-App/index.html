@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imena Hotel Manager — Web Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Imena Hotel Manager</h1>
+    <p class="subtitle">Offline-first hotel operations · web prototype of the Android/Compose app</p>
+  </div>
+  <button id="resetBtn" class="btn ghost small">Reset demo data</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="search">Room search</button>
+  <button class="tab" data-tab="bookings">Bookings</button>
+  <button class="tab" data-tab="ops">Operations</button>
+  <button class="tab" data-tab="pricing">Pricing</button>
+  <button class="tab" data-tab="outlook">Booking outlook</button>
+  <button class="tab" data-tab="helper">Hotel helper</button>
+  <button class="tab" data-tab="insights">Reviews &amp; insights</button>
+</nav>
+
+<main>
+  <!-- ROOM SEARCH & BOOKING -->
+  <section id="tab-search" class="panel active">
+    <div class="card">
+      <h2>Find rooms</h2>
+      <div class="grid form-grid">
+        <label>Check-in <input type="date" id="sCheckIn"></label>
+        <label>Check-out <input type="date" id="sCheckOut"></label>
+        <label>Guests <input type="number" id="sGuests" min="1" max="12" value="2"></label>
+        <label>Category
+          <select id="sCategory">
+            <option value="">All categories</option>
+            <option>Standard</option><option>Deluxe</option>
+            <option>Suite</option><option>Executive</option>
+          </select>
+        </label>
+        <label>Room number <input type="text" id="sRoom" placeholder="e.g. 203"></label>
+        <label>Amenity <input type="text" id="sAmenity" placeholder="e.g. breakfast"></label>
+      </div>
+      <div class="row">
+        <button id="sSearch" class="btn">Search</button>
+        <button id="sRecommend" class="btn secondary">Recommend best fit</button>
+      </div>
+    </div>
+    <div id="searchResults" class="room-grid"></div>
+    <div id="bookPanel" class="card hidden">
+      <h2>Book room <span id="bookRoomLabel" class="muted"></span></h2>
+      <div class="grid form-grid">
+        <label>Guest name <input type="text" id="bName"></label>
+        <label>Email <input type="email" id="bEmail"></label>
+        <label>Phone <input type="text" id="bPhone" placeholder="+2547..."></label>
+        <label>Guests <input type="number" id="bGuests" min="1" max="12" value="2"></label>
+      </div>
+      <div id="bookError" class="error"></div>
+      <div class="row">
+        <button id="bConfirm" class="btn">Confirm booking</button>
+        <button id="bCancel" class="btn ghost">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section id="tab-bookings" class="panel">
+    <div class="card">
+      <h2>Reservations</h2>
+      <div class="row">
+        <input type="search" id="rSearch" placeholder="Search guest, room, or status...">
+        <select id="rStatus"><option value="">All statuses</option></select>
+      </div>
+    </div>
+    <div id="reservationList"></div>
+    <div id="invoicePanel" class="card hidden"></div>
+    <div id="reviewPanel" class="card hidden"></div>
+  </section>
+
+  <!-- OPERATIONS -->
+  <section id="tab-ops" class="panel">
+    <div class="card">
+      <h2>Housekeeping &amp; maintenance</h2>
+      <div class="grid form-grid">
+        <label>Room <select id="tRoom"></select></label>
+        <label>Type <select id="tType"><option>Housekeeping</option><option>Maintenance</option></select></label>
+        <label class="wide">Notes <input type="text" id="tNotes" maxlength="240" placeholder="e.g. AC repair, turnover clean"></label>
+      </div>
+      <div class="row"><button id="tAdd" class="btn">Open task</button></div>
+      <div id="taskError" class="error"></div>
+    </div>
+    <div id="taskList"></div>
+    <div id="roomBoard" class="room-grid"></div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="tab-pricing" class="panel">
+    <div class="card">
+      <h2>Smart pricing estimate</h2>
+      <p class="muted">Indicative rates only — adjusts the base rate for weekend dates, lead time, and approximate occupancy. Not a live revenue-management feed.</p>
+      <div class="grid form-grid">
+        <label>Room <select id="pRoom"></select></label>
+        <label>Night <input type="date" id="pDate"></label>
+        <label>Occupancy ratio (0–1) <input type="number" id="pOcc" min="0" max="1" step="0.05" value="0.6"></label>
+      </div>
+      <div class="row"><button id="pCalc" class="btn">Estimate rate</button></div>
+      <div id="pResult"></div>
+    </div>
+  </section>
+
+  <!-- OUTLOOK -->
+  <section id="tab-outlook" class="panel">
+    <div class="card">
+      <h2>Booking outlook — next 30 days</h2>
+      <p class="muted">Transparent estimate derived from your local bookings plus a baseline heuristic.</p>
+      <div id="outlookSummary"></div>
+      <div id="outlookBars" class="bars"></div>
+    </div>
+  </section>
+
+  <!-- HELPER -->
+  <section id="tab-helper" class="panel">
+    <div class="card">
+      <h2>Hotel helper</h2>
+      <p class="muted">A small on-device FAQ matcher (English/Swahili keywords). Not a cloud LLM.</p>
+      <div class="row">
+        <input type="text" id="hQuestion" placeholder="Ask about rooms, check-in, invoices, payments...">
+        <button id="hAsk" class="btn">Ask</button>
+      </div>
+      <div id="hLog" class="chat"></div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section id="tab-insights" class="panel">
+    <div class="card">
+      <h2>Review sentiment</h2>
+      <p class="muted">Local keyword/rating heuristic — review text never leaves this browser.</p>
+      <div id="sentimentCounts"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

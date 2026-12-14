@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Registry — Offline Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🗄️</span>
+      <div>
+        <h1>Member Registry</h1>
+        <p class="brand-sub">Offline record store with alert-style dialogs</p>
+      </div>
+    </div>
+    <span class="db-pill">accelerator_db.users</span>
+  </header>
+
+  <main class="layout">
+    <section class="card welcome-card">
+      <h2>Welcome</h2>
+      <p>This demo mirrors the Android SQLite app: register members, browse records, and delete by phone number. Records persist in your browser's local storage — the demo stand-in for the on-device database.</p>
+      <button id="btn-proceed" class="btn btn-primary">Proceed to registration</button>
+    </section>
+
+    <section id="registry" class="registry hidden">
+      <div class="card">
+        <h2>Register a member</h2>
+        <form id="reg-form" novalidate>
+          <label>Name (jina)
+            <input id="f-name" type="text" autocomplete="off" />
+            <span class="field-error" id="err-name"></span>
+          </label>
+          <label>Phone (simu)
+            <input id="f-phone" type="tel" autocomplete="off" />
+            <span class="field-error" id="err-phone"></span>
+          </label>
+          <label>Email (arafa)
+            <input id="f-email" type="email" autocomplete="off" />
+            <span class="field-error" id="err-email"></span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save record</button>
+            <button type="button" id="btn-delete-phone" class="btn btn-danger">Delete by phone</button>
+            <button type="button" id="btn-clear" class="btn btn-ghost">Clear form</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="records-head">
+          <h2>Current records <span class="record-count" id="record-count"></span></h2>
+          <input id="search" type="search" placeholder="Search name, phone, or email" aria-label="Search records" />
+        </div>
+        <div id="records-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title"></h3>
+      <p id="modal-message"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

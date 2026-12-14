@@ -1,0 +1,12 @@
+{
+  "database": "rwandan_class",
+  "table": "students",
+  "columns": ["jina", "arafa", "simu"],
+  "labels": { "jina": "Amazina (Name)", "arafa": "Imeri (Email)", "simu": "Telefone (Phone)" },
+  "storage": "browser localStorage (demo replacement for SQLite)",
+  "seedRecords": [
+    { "name": "Aline Uwase", "email": "aline.uwase@example.rw", "phone": "0788123456" },
+    { "name": "Eric Mugisha", "email": "eric.mugisha@example.rw", "phone": "0798765432" },
+    { "name": "Claudine Mukamana", "email": "claudine.m@example.rw", "phone": "0723456789" }
+  ]
+}

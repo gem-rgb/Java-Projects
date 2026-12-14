@@ -1,0 +1,8 @@
+[
+  { "id": "st-001", "name": "Aline Uwase", "adm_no": "2024-001", "phone": "+250 788 110 101", "class_name": "S3 A" },
+  { "id": "st-002", "name": "Jean-Paul Habimana", "adm_no": "2024-002", "phone": "+250 783 220 202", "class_name": "S3 B" },
+  { "id": "st-003", "name": "Grace Mukamana", "adm_no": "2024-003", "phone": "+250 785 330 303", "class_name": "S4 A" },
+  { "id": "st-004", "name": "Eric Nshimiyimana", "adm_no": "2024-004", "phone": "+250 789 440 404", "class_name": "S4 B" },
+  { "id": "st-005", "name": "Divine Ingabire", "adm_no": "2024-005", "phone": "+250 782 550 505", "class_name": "S5 A" },
+  { "id": "st-006", "name": "Kevin Mugisha", "adm_no": "2024-006", "phone": "+250 784 660 606", "class_name": "S5 B" }
+]

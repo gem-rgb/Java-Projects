@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-dashboard-config
+data:
+  COST_PROVIDER: "mock"
+  COST_REPORT_FILE: ""
