@@ -1,7 +1,8 @@
 [
-  { "id": "kigali-genocide-memorial", "name": "Kigali Genocide Memorial", "lat": -1.9307, "lng": 30.0606, "kind": "memorial" },
-  { "id": "uhuru-park", "name": "Uhuru Park", "lat": -1.2921, "lng": 36.8219, "kind": "park" },
-  { "id": "nairobi-museum", "name": "Nairobi National Museum", "lat": -1.2743, "lng": 36.8144, "kind": "museum" },
-  { "id": "nyerere-square", "name": "Nyerere Square", "lat": -6.1628, "lng": 35.7515, "kind": "square" },
-  { "id": "kasubi-tombs", "name": "Kasubi Tombs", "lat": 0.3351, "lng": 32.5533, "kind": "heritage" }
+  { "id": "cbd", "name": "Nairobi CBD", "lat": -1.2864, "lng": 36.8172, "kind": "destination" },
+  { "id": "westlands", "name": "Westlands", "lat": -1.2676, "lng": 36.8108, "kind": "destination" },
+  { "id": "upper-hill", "name": "Upper Hill", "lat": -1.3007, "lng": 36.8135, "kind": "destination" },
+  { "id": "jkia", "name": "JKIA", "lat": -1.3192, "lng": 36.9275, "kind": "destination" },
+  { "id": "karen", "name": "Karen", "lat": -1.3197, "lng": 36.7081, "kind": "destination" },
+  { "id": "kasarani", "name": "Kasarani", "lat": -1.2218, "lng": 36.8975, "kind": "destination" }
 ]

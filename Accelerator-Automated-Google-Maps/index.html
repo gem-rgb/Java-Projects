@@ -3,69 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Tracker — Automated Location Demo</title>
+  <meta name="theme-color" content="#102a2a" />
+  <title>Vehicle Tracking Algorithm — Nairobi</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark">◉</span>
-      <div>
-        <h1>Live Tracker</h1>
-        <p class="brand-sub">Automated location tracking demo</p>
-      </div>
+    <a class="brand" href="/" aria-label="Vehicle Tracking Algorithm home">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span>
+        <h1>Vehicle Tracking Algorithm</h1>
+        <span class="brand-sub">Nairobi route intelligence</span>
+      </span>
+    </a>
+    <div class="topbar-status">
+      <span id="mode-pill" class="status-pill">SIMULATED GPS</span>
+      <span class="city-label">NAIROBI, KENYA</span>
     </div>
-    <div class="status-pill" id="mode-pill">SIMULATED</div>
   </header>
 
-  <main class="layout">
-    <section class="map-panel" aria-label="Stylized location map">
-      <svg id="map" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylized demo map">
-        <rect width="800" height="500" fill="#0e1a26" />
-        <g id="map-grid"></g>
-        <path id="river" d="" fill="none" stroke="#1e4d6b" stroke-width="14" stroke-linecap="round" opacity="0.9" />
-        <g id="landmarks"></g>
-        <polyline id="trail" fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.55" />
-        <g id="marker">
-          <circle cx="0" cy="0" r="22" fill="#5eead4" opacity="0.18" />
-          <circle cx="0" cy="0" r="9" fill="#5eead4" stroke="#06231c" stroke-width="2" />
-        </g>
-      </svg>
-      <div class="map-hint">Demo map — coordinates are simulated, not real GPS tiles.</div>
+  <main class="app-shell">
+    <section class="map-column" aria-label="Vehicle route map">
+      <div class="map-toolbar">
+        <div>
+          <p class="eyebrow">TRAFFIC OVERVIEW</p>
+          <h2>Nairobi road network</h2>
+        </div>
+        <span id="h3-status" class="map-status">Loading H3 index…</span>
+      </div>
+      <div class="map-panel">
+        <svg id="map" viewBox="0 0 800 520" role="img" aria-label="Illustrative Nairobi map with H3 hexagons and a suggested route">
+          <rect width="800" height="520" class="map-ground" />
+          <g id="map-grid"></g>
+          <g id="roads"></g>
+          <g id="h3-cells"></g>
+          <g id="route-layer"></g>
+          <g id="landmarks"></g>
+          <polyline id="trail" fill="none" />
+          <g id="marker">
+            <circle cx="0" cy="0" r="20" class="marker-halo" />
+            <circle cx="0" cy="0" r="8" class="marker-core" />
+          </g>
+        </svg>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-dot vehicle"></i>Your vehicle</span>
+          <span><i class="legend-line route"></i>Recommended route</span>
+          <span><i class="legend-cell"></i>H3 resolution 8</span>
+        </div>
+        <p class="map-hint">Illustrative map and simulated traffic — open Google Maps for live navigation.</p>
+      </div>
+      <div class="map-footer">
+        <span>H3 is used to index the current vehicle cell and its neighbors.</span>
+        <span id="index-timing">Cell lookup: —</span>
+      </div>
     </section>
 
-    <aside class="side-panel">
+    <aside class="control-column">
+      <section class="card route-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">SMART ROUTING</p>
+            <h2>Find a better route</h2>
+          </div>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <label for="destination">Destination</label>
+        <select id="destination" name="destination">
+          <option value="jkia">Jomo Kenyatta Airport</option>
+          <option value="westlands">Westlands</option>
+          <option value="upper-hill">Upper Hill</option>
+          <option value="karen">Karen</option>
+          <option value="kasarani">Kasarani</option>
+          <option value="cbd">Nairobi CBD</option>
+        </select>
+        <div id="route-options" class="route-options" aria-live="polite">
+          <p class="loading-note">Calculating demo route options…</p>
+        </div>
+        <a id="google-maps-link" class="button button-primary google-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+          Get live directions in Google Maps
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="fine-print">Route times are local estimates, not live Google Maps traffic or turn-by-turn directions.</p>
+      </section>
+
       <section class="card">
-        <h2>Position</h2>
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">VEHICLE TELEMETRY</p>
+            <h2>Current position</h2>
+          </div>
+          <button id="btn-pause" class="icon-button" type="button" aria-label="Pause tracking">Ⅱ</button>
+        </div>
         <dl class="stats">
           <div><dt>Latitude</dt><dd id="stat-lat">—</dd></div>
           <div><dt>Longitude</dt><dd id="stat-lng">—</dd></div>
-          <div><dt>Accuracy</dt><dd id="stat-accuracy">—</dd></div>
-          <div><dt>Fix age</dt><dd id="stat-age">—</dd></div>
           <div><dt>Speed</dt><dd id="stat-speed">—</dd></div>
-          <div><dt>Updates</dt><dd id="stat-count">0</dd></div>
+          <div><dt>GPS accuracy</dt><dd id="stat-accuracy">—</dd></div>
+          <div><dt>H3 resolution 8</dt><dd id="stat-cell" class="cell-value">Loading…</dd></div>
+          <div><dt>Route compute</dt><dd id="route-timing">—</dd></div>
         </dl>
+        <div class="button-row">
+          <button id="btn-real" class="button button-secondary" type="button">Use my GPS</button>
+          <button id="btn-sim" class="button button-quiet" type="button">Reset demo</button>
+        </div>
+        <p id="location-note" class="fine-print">Demo vehicle starts in Nairobi CBD. GPS is used only after you grant browser permission.</p>
       </section>
 
-      <section class="card">
-        <h2>Controls</h2>
-        <div class="btn-row">
-          <button id="btn-pause" class="btn btn-primary">Pause tracking</button>
-          <button id="btn-follow" class="btn">Follow: on</button>
+      <section class="card notification-card">
+        <div>
+          <p class="eyebrow">TRAFFIC ALERTS</p>
+          <h2>Route change notifications</h2>
+          <p class="fine-print">Get an in-app alert when the simulated fastest route changes. Browser notifications are optional.</p>
         </div>
-        <div class="btn-row">
-          <button id="btn-real" class="btn btn-ghost">Use my real location</button>
-        </div>
-        <p class="note" id="location-note">Tracking is simulated by default — a random walk around Kigali, Rwanda. Real location requires browser permission.</p>
+        <label class="switch-row" for="alerts-toggle">
+          <span>Enable alerts</span>
+          <input id="alerts-toggle" type="checkbox" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <p id="alert-note" class="inline-status" aria-live="polite">Alerts are off.</p>
       </section>
 
-      <section class="card">
-        <h2>Nearby landmarks</h2>
-        <ul id="landmark-list" class="landmark-list"></ul>
+      <section class="card rating-card">
+        <p class="eyebrow">HELP US IMPROVE</p>
+        <h2>Rate app performance</h2>
+        <p class="fine-print">How useful and responsive was the route recommendation?</p>
+        <div class="rating-stars" role="group" aria-label="Rate app from 1 to 5 stars">
+          <button type="button" data-rating="1" aria-label="1 star">★</button>
+          <button type="button" data-rating="2" aria-label="2 stars">★</button>
+          <button type="button" data-rating="3" aria-label="3 stars">★</button>
+          <button type="button" data-rating="4" aria-label="4 stars">★</button>
+          <button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+        <label class="visually-hidden" for="rating-note">Optional feedback</label>
+        <textarea id="rating-note" rows="2" maxlength="240" placeholder="Optional feedback"></textarea>
+        <button id="rating-submit" class="button button-secondary" type="button">Submit rating</button>
+        <p id="rating-status" class="inline-status" aria-live="polite">Feedback stays on this device in this prototype.</p>
+      </section>
+
+      <section class="card subscription-card">
+        <p class="eyebrow">DRIVER PLUS</p>
+        <h2>Simple monthly plan</h2>
+        <p class="price">KES 99 <span>/ month</span></p>
+        <p class="fine-print">Prototype price only. M-Pesa payments are not connected and no charge will be made.</p>
+        <form id="subscription-form">
+          <label for="mpesa-phone">M-Pesa phone number</label>
+          <input id="mpesa-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required />
+          <button class="button button-primary" type="submit">Try M-Pesa subscription</button>
+        </form>
+        <p id="payment-status" class="inline-status" aria-live="polite">M-Pesa sandbox is not configured.</p>
       </section>
     </aside>
   </main>
 
-  <script src="/app.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
